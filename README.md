@@ -2,7 +2,7 @@
 
 A responsive personal finance dashboard that tracks monthly salary, expenses and savings. Enter your salary and expenses, and the app shows how much money is left this month.
 
-🔗 **Live Demo:** https://YOUR-USERNAME.github.io/personal-finance-tracker
+🔗 **Live Demo:** https://koyel983.github.io/personal-finance-tracker
 
 ## ✨ Features
 
@@ -59,4 +59,4 @@ Add your screenshots here, for example:
 ## 👩‍💻 Author
 
 **Your Name**
-GitHub: [@koyel983](https://github.com/koyel983)
+GitHub: [Koyel Ghosh](https://github.com/koyel983)
