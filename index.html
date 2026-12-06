@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ledgerly – Personal Finance Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Ledgerly</h1>
+    <div style="display:flex;gap:12px;align-items:center"><small id="mLbl" style="color:var(--mute);font-weight:600;font-size:15px"></small><button class="go" id="reset" style="padding:7px 14px;font-size:14px">Reset all data</button></div>
+  </header>
+
+  <section class="hero" aria-live="polite">
+    <div>
+      <small>Saved this month</small>
+      <div class="big" id="sav">₹0</div>
+      <small id="savNote"></small>
+    </div>
+    <div class="sub">
+      <div><small>Monthly salary (₹)</small><b><input id="sal" type="number" min="0" placeholder="0" aria-label="Monthly salary"></b></div>
+      <div><small>Other deposits</small><b id="dep">₹0</b></div>
+      <div><small>Total money in</small><b id="inc">₹0</b></div>
+      <div><small>Spent</small><b id="spent">₹0</b></div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <div class="card c4">
+      <h2>Add a transaction</h2>
+      <form id="f">
+        <div class="type">
+          <label><input type="radio" name="t" value="in"><span>Deposit</span></label>
+          <label><input type="radio" name="t" value="out" checked><span>Expense</span></label>
+        </div>
+        <div class="row2">
+          <input id="a" type="number" min="1" step="0.01" placeholder="Amount (₹)" required aria-label="Amount">
+          <input id="d" type="date" required aria-label="Date">
+        </div>
+        <select id="c" aria-label="Category"></select>
+        <input id="n" placeholder="Note (e.g. Groceries, Bonus)" maxlength="40" aria-label="Note">
+        <button class="go">Add transaction</button>
+      </form>
+    </div>
+
+    <div class="card c8">
+      <h2>Enter all expenses at once</h2>
+      <p style="margin:-8px 0 14px;color:var(--mute);font-size:14px">Write each expense name, the amount, and pick a category. Tap "Add another expense" for more rows.</p>
+      <form id="q">
+        <div class="qrows" id="qr"></div>
+        <button type="button" class="add" id="qa">+ Add another expense</button>
+        <div id="qt" style="font-weight:600;line-height:1.7" aria-live="polite"></div>
+        <div class="row2"><input id="qd" type="date" required aria-label="Date"><button class="go">Save all expenses</button></div>
+      </form>
+    </div>
+
+    <div class="card c6">
+      <h2>Where the money went</h2>
+      <div class="donutwrap">
+        <svg id="donut" viewBox="0 0 36 36" width="150" height="150" role="img" aria-label="Spending by category"></svg>
+        <div class="legend" id="legend"></div>
+      </div>
+    </div>
+
+    <div class="card c6">
+      <h2>Last 6 months</h2>
+      <div class="scroll"><svg id="bars" viewBox="0 0 300 170" width="100%" role="img" aria-label="Deposits versus expenses by month"></svg></div>
+      <div class="legend"><div><span><i style="background:var(--in)"></i>Money in</span><span><i style="background:var(--out)"></i>Spent</span></div></div>
+    </div>
+
+    <div class="card c5">
+      <h2>Monthly budgets</h2>
+      <div class="bud" id="bud"></div>
+    </div>
+
+    <div class="card c7">
+      <h2>Transactions</h2>
+      <div id="list"></div>
+    </div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
